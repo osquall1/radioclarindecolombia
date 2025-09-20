@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADIO CLARIN DE Colombia - Tu Estación Favorita</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a1a;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header y navegación */
+        header {
+            
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            
+        }
+
+        .logo-clarin{
+            width:10%;
+            height: 5%;   
+
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff5500;
+            text-decoration: none;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ff5500;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 26, 0.7), rgba(10, 10, 26, 0.9)), url('https://st5.depositphotos.com/13064652/74040/i/450/depositphotos_740406362-stock-photo-republic-colombia-bogota-view-mountain.jpg') no-repeat center center/cover;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.0rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Reproductor de radio */
+        
+        
+        .radio-container {
+          
+        position: fixed;
+        z-index: 9999;
+        left: 50%;
+        transform: translateX(-50%);
+        width:550px;
+        height: 120px;
+        display: flex;
+        gap: 35px; 
+        align-items: center;
+        background: #FAB602;
+        border-radius: 60px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        border: 3px solid #4D7339;
+        padding: 10px;
+        font-family: Arial, sans-serif;
+        bottom: 20px;
+    }
+
+    .speaker {
+            width: 120px;
+            height: 120px;            
+            background: linear-gradient(135deg, #222, #000);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.7),
+                inset 0 2px 5px rgba(255, 255, 255, 0.486);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #333;
+        }
+
+    .speaker::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at center, #e70505 0%, #222 70%);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .speaker::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at center, #dd1313 0%, #000 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+    
+    .btn-play {
+        width: 90px;
+        height: 70px;
+        border-radius: 50%;
+        border: none;
+        background: #e6e6e6;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        font-size: 32px;
+        color: #555;
+        cursor: pointer;
+        margin-left: 10px;
+        transition: 0.3s;
+    }
+    .btn-play:hover {
+        background: #d4f5c2;
+    }
+    .btn-play.pause {
+        color: #c44;
+    }
+    
+    /* Sección central */
+    .player-center {
+        flex: 1;
+        margin: 0 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    /* Nombre radio */
+    .radio-title {
+        font-weight: bold;
+        color: #000;
+        margin-bottom: 6px;
+    }
+    
+    /* Barra volumen estilo progreso */
+    .volume-container {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    .volume-control {
+        flex: 1;
+        -webkit-appearance: none;
+        height: 18px;
+        border-radius: 10px;
+        background: #CF4823;
+        outline: none;
+        cursor: pointer;
+    }
+    .volume-control::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #bbb;
+        border: 2px solid #666;
+    }
+    .volume-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #555;
+        width: 100%;
+        margin-top: 2px;
+    }
+     /* Efecto de sonido animado */
+     @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .playing .speaker::after {
+            animation: pulse 0.8s infinite;
+        }
+        
+        /* Programación */
+        .schedule {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: #ff5500;
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 85, 0, 0.1);
+        }
+        
+        .program-time {
+            color: #ff5500;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Equipo */
+        .team {
+            padding: 80px 0;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #ff5500;
+        }
+        
+        /* Contacto */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .submit-btn {
+            background-color: #ff5500;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #ff7730;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #050510;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            color: #f0f0f0;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #ff5500;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .schedule-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+     
+    <header>
+        <div class="container">
+            <nav>
+                
+                <img src="https://www.clarindecolombia.co/wp-content/uploads/2025/01/Publi1.jpg" class="logo-clarin">
+                <a href="" class="logo">RADIO CLARIN de Colombia</a>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#programacion">Programación</a></li>
+                    <li><a href="#equipo">Nuestro Equipo</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+           
+            <div class="hero-content">
+                <h1>Bienvenidos a Radio Clarin de Colombia</h1>
+                <p>La mejor música, las noticias más relevantes y el entretenimiento que necesitas, las 24 horas del día.</p>
+                
+                <!-- Reproductor de Radio -->
+                
+                <div class="radio-container">
+                    <div class="speaker"></div>    
+                    <!-- Botón Play -->
+                    <button id="btnPlay" class="btn-play">▶</button>
+                  
+                    <!-- Centro: título + volumen -->
+                    <div class="player-center">
+                      <div class="radio-title">RADIO CLARIN de Colombia</div>
+                      <div class="volume-container">
+                        <input id="volume" type="range" class="volume-control" min="0" max="1" step="0.05" value="1">
+                      </div>
+                      <div class="volume-labels">
+                        <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+                      </div>
+                    </div>      
+                    <div class="speaker"></div>
+                  </div>
+                  
+                  <audio id="radio" preload="auto">
+                    <source src="https://stream.zeno.fm/uu51kukb568uv" type="audio/mpeg">
+                    
+                  </audio>
+                    
+                </div>
+        
+        </div>
+    </section>
+
+    <!-- Programación -->
+    <section class="schedule" id="programacion">
+        <div class="container">
+            <h2 class="section-title">Nuestra Programación</h2>
+            <div class="schedule-grid">
+                <div class="program-card">
+                    <div class="program-time">06:00 - 09:00</div>
+                    <h3>Despierta con Energía</h3>
+                    <p>Comienza tu día con la mejor música y las noticias más importantes.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">09:00 - 12:00</div>
+                    <h3>Matinal Musical</h3>
+                    <p>Los éxitos del momento y los clásicos que nunca pasan de moda.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">12:00 - 14:00</div>
+                    <h3>Noticias al Mediodía</h3>
+                    <p>Información actualizada con los últimos acontecimientos.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">14:00 - 17:00</div>
+                    <h3>Tarde de Éxitos</h3>
+                    <p>La música que todos esperan escuchar en la tarde.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">17:00 - 20:00</div>
+                    <h3>Radio Revista</h3>
+                    <p>Entretenimiento, entrevistas y mucha diversión.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-time">20:00 - 00:00</div>
+                    <h3>Noche de Mix</h3>
+                    <p>Los mejores ritmos para terminar el día.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="team" id="equipo">
+        <div class="container">
+            <h2 class="section-title">Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="data:image/jpeg;base64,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" alt="Carlos López" class="team-img">
+                    <h3>J. Manuel Arango C.</h3>
+                    <p>Director y conductor principal</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="María García" class="team-img">
+                    <h3>María García</h3>
+                    <p>Conductora de noticias</p>
+                </div>
+                <div class="team-member">
+                    <img src="data:image/jpeg;base64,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" alt="Javier Rodríguez" class="team-img">
+                    <h3>Oscar Manrique</h3>
+                    <p>Programador</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Laura Martínez" class="team-img">
+                    <h3>Laura Martínez</h3>
+                    <p>Conductora de programas especiales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#">📱</a>
+                <a href="#">💬</a>
+                <a href="#">📷</a>
+                <a href="#">🔊</a>
+            </div>
+            <p>RADIO CLARIN de Colombia - Todos los derechos reservados &copy; 2025</p>
+            <p>Transmitiendo desde Colombia para el mundo</p>
+        </div>
+    </footer>
+
+    <script>
+        const radio = document.getElementById('radio');
+        const btnPlay = document.getElementById('btnPlay');
+        const volume = document.getElementById('volume');
+        const radioWrapper = document.querySelector('.radio-container');
+        let isPlaying = false;
+      
+        function playRadio() {
+          radio.play().then(() => {
+            isPlaying = true;
+            btnPlay.textContent = "⏸";
+            btnPlay.classList.add("pause");
+            radioWrapper.classList.add("playing");
+          }).catch(err => {
+            console.log("Autoplay bloqueado:", err);
+          });
+        }
+      
+        // Botón Play / Pause
+        btnPlay.addEventListener('click', () => {
+          if (!isPlaying) {
+            playRadio();
+          } else {
+            radio.pause();
+            isPlaying = false;
+            btnPlay.textContent = "▶";
+            btnPlay.classList.remove("pause");
+          }
+        });
+      
+  
+        volume.addEventListener('input', () => {
+          radio.volume = volume.value;
+        });
+      
+       
+        window.addEventListener("load", () => {
+          playRadio();
+        });
+      
+        
+        document.addEventListener("touchstart", () => {
+          if (!isPlaying) playRadio();
+        }, { once: true });
+      
+        document.addEventListener("click", () => {
+          if (!isPlaying) playRadio();
+        }, { once: true });
+    
+        function ajustarReproductorSegunPantalla() {
+    const contenedor = document.querySelector('.radio-container');
+    
+    if (window.innerWidth <= 768) {
+      contenedor.style.transform = 'translateX(-50%) scale(0.85)';
+    } else {
+      contenedor.style.transform = 'translateX(-50%) scale(1)';
+    }
+  }
+
+  // Ejecutar al cargar y al redimensionar
+  window.addEventListener('load', ajustarReproductorSegunPantalla);
+  window.addEventListener('resize', ajustarReproductorSegunPantalla);    
+
+
+     
+      </script>
+
+
+</body>
+</html>
